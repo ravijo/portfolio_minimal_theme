@@ -1,0 +1,109 @@
+/**
+ * @file
+ * Component: forms.
+ */
+
+aside .user-login-form .form-text {
+  width: 90%;
+}
+
+.fieldset-wrapper {
+  margin-top: 25px;
+}
+
+fieldset .fieldset-wrapper {
+  padding: 0 10px;
+}
+
+fieldset .description {
+  margin-top: 5px;
+  margin-bottom: 1em;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+input, textarea.form-textarea, select.form-select {
+  padding: 4px;
+}
+
+input.form-text, textarea.form-textarea, select.form-select {
+  border: 1px solid var(--color-fieldset-border);
+}
+
+.form-item, .form-actions {
+  margin: 10px 0;
+}
+
+.form-actions .form-submit {
+  margin-right: 3px;
+}
+
+.form-type-radio label, .form-type-checkbox label {
+  margin-left: 4px;
+}
+
+.form-type-radio .description, .form-type-checkbox .description {
+  margin-left: 2px;
+}
+
+button,
+body a.button,
+input[type="submit"],
+input[type="reset"],
+input[type="button"] {
+  color: var(--color-text-inverse);
+  border: 1px solid var(--color-success-hover);
+  line-height: 100%;
+  padding: 13px 20px;
+  display: inline-block;
+  border-radius: var(--radius-sm);
+  background: var(--color-success);
+}
+
+button:hover,
+body a.button:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+input[type="button"]:hover {
+  background-color: var(--color-success-hover);
+  text-decoration: none;
+  color: var(--color-text-inverse);
+}
+
+/* Search */
+
+ol.search-results {
+  padding-left: 0;
+}
+
+.search-results li {
+  border-bottom: 1px solid #d3d7d9;
+  padding-bottom: .4285em;
+  margin-bottom: .5em;
+}
+
+.search-results li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 1em;
+}
+
+/* User forms */
+
+.user-login-form, .user-pass, .user-register-form {
+  max-width: 500px;
+  margin: 2% auto;
+  background: var(--color-bg);
+  padding: 2% 3%;
+  border: 1px solid var(--color-border);
+}
+
+/* Forms */
+
+.contact-message-contact-me-form label {
+  display: block;
+}
+
+.contact-message-contact-me-form input, .contact-message-contact-me-form textarea {
+  border: 1px solid var(--color-fieldset-border);
+}

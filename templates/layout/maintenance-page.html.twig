@@ -9,39 +9,39 @@
  * @see template_preprocess_maintenance_page()
  */
 #}
-{# Start siteheader #}
-<header class="siteheader" role="banner">
-  <div class="minimal animate__bounce">
+{# Start site-header #}
+<header class="site-header">
+  <div class="site-branding js-animate animate__bounce">
     {% if logo %}
-      <div id="logo">
+      <div class="site-branding__logo">
         <a href="{{ front_page }}" title="{{ 'Home'|t }}"><img alt="Passport size picture of {{ site_name }}" src="{{ logo }}" /></a>
       </div>
     {% endif %}
 
-    <h1 id="site-title">
+    <h1 class="site-branding__name">
       <a href="{{ front_page }}" title="{{ 'Home'|t }}">{{ site_name }}</a>
       {% if site_slogan %}
-        <div id="site-description">{{ site_slogan }}</div>
+        <span class="site-branding__slogan">{{ site_slogan }}</span>
       {% endif %}
     </h1>
   </div>
 </header>
-{# End siteheader #}
+{# End site-header #}
 
-{# Start content-wrap #}
-<div class="content-wrap">
+{# Start layout-main-wrapper #}
+<div class="layout-main-wrapper">
   {# Start main #}
-  <main role="main">
+  <main>
     <a id="main-content" tabindex="-1">{# link is in html.html.twig #}</a>
 
     {# Start sidebar_first #}
     {% if page.sidebar_first %}
-      <aside id="sidebar-first" role="complementary">{{ page.sidebar_first }}</aside>
+      <aside class="layout-sidebar-first">{{ page.sidebar_first }}</aside>
     {% endif %}
     {# End sidebar_first #}
 
-    {# Start front-blocks #}
-    <div class="front-blocks maintenance-block">
+    {# Start front-sections #}
+    <div class="front-sections front-sections--maintenance">
       {% if title %}
         <h2 class="page-title">{{ title }}</h2>
       {% endif %}
@@ -49,29 +49,29 @@
       {{ page.highlighted }}
       {{ page.content }}
     </div>
-    {# End front-blocks #}
+    {# End front-sections #}
 
     {# Start sidebar_second #}
     {% if page.sidebar_second %}
-      <aside id="sidebar-second" role="complementary">{{ page.sidebar_second }}</aside>
+      <aside class="layout-sidebar-second">{{ page.sidebar_second }}</aside>
     {% endif %}
     {# End sidebar_second #}
   </main>
   {# End main #}
 </div>
-{# End content-wrap #}
+{# End layout-main-wrapper #}
 
 {# Start footer #}
-<div id="footer">
-  <div class="footer_credit">
-    <div id="copyright">
-      <div class="copyright">{{ 'Copyright'|t }}
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__copyright">
+      <div class="site-footer__copyright-text">{{ 'Copyright'|t }}
         &copy;
         {{ 'now'|date('Y') }},
         {{ site_name }}</div>
-      <div class="credits">{{ 'Website designed and developed by '|t }}
+      <div class="site-footer__credits">{{ 'Website designed and developed by '|t }}
         {{ site_name }}</div>
     </div>
   </div>
-</div>
+</footer>
 {# End footer #}

@@ -1,5 +1,5 @@
 portfolio_minimal_theme.settings:
-  type: config_object
+  type: theme_settings
   label: 'Portfolio Minimal Theme settings'
   mapping:
     breadcrumbs:
@@ -7,7 +7,10 @@ portfolio_minimal_theme.settings:
       label: 'Show breadcrumbs'
     social_links:
       type: boolean
-      label: 'Show social links in header'
+      label: 'Show social links in footer'
+    rss_url:
+      type: string
+      label: 'RSS feed URL'
     github_url:
       type: string
       label: 'GitHub Profile URL'

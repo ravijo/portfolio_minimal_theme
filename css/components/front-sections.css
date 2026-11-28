@@ -1,0 +1,152 @@
+/**
+ * @file
+ * Component: front-sections.
+ */
+
+/* Front page blocks */
+
+.front-sections {
+  overflow: hidden;
+}
+
+.front-sections h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.front-sections h3 {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+.front-sections .region {
+  overflow: hidden;
+}
+
+.region-about-me {
+  background: var(--color-bg-alt);
+}
+
+.region-about-me img {
+  max-width: 300px;
+  border-radius: var(--radius-full);
+}
+
+.front-section>.region {
+  overflow: hidden;
+}
+
+.front-section>.region>.block {
+  max-width: var(--container-max);
+  margin: 100px auto;
+  text-align: center;
+  font-size: 16px;
+  line-height: 140%;
+}
+
+.front-sections li {
+  list-style-position: inside;
+}
+
+.region-my-works {
+  background: url(../../images/paper-bg.webp);
+}
+
+/* Four classes deep to outrank the generic front-section block margin, which
+   otherwise stacks up with the list margins into a large gap below the grid. */
+
+.front-section>.region.region-my-works>.block {
+  margin: 0 auto;
+  padding: var(--space-3xl) var(--space-md);
+}
+
+.region-key-skills {
+  background: var(--color-secondary);
+}
+
+.region-key-skills * {
+  color: var(--color-text-inverse);
+}
+
+.region-awards {
+  background: var(--color-accent-green);
+}
+
+.region-contact {
+  background: var(--color-accent-blue);
+  overflow: hidden;
+}
+
+.region-contact * {
+  color: var(--color-text-inverse);
+}
+
+.path-frontpage article {
+  text-align: center;
+}
+
+/* Long words and URLs wrap instead of running past the clipped content edge
+   on narrow screens. break-word (not anywhere) only acts on overflow, so table
+   column widths are unaffected. */
+
+.layout-main-wrapper, .front-sections {
+  overflow-wrap: break-word;
+}
+
+.front-sections {
+  background: var(--color-bg);
+}
+
+/* Front page blocks */
+
+.front-sections>.region>.block {
+  margin: var(--block-margin, 10px) auto;
+}
+
+/* Front blocks */
+
+.front-section>.region {
+  padding: 10px;
+}
+
+.front-section>.region>.block {
+  margin: var(--block-region-margin, 30px) auto;
+}
+
+.path-frontpage .layout-main-wrapper {
+  min-height: 0;
+  padding-bottom: var(--space-xl);
+}
+
+@media screen and (min-width: 641px) {
+  /* Tablet-specific block styles */
+  .front-sections>.region {
+    padding: 10px;
+  }
+
+  .front-sections>.region>.block {
+    font-size: 16px;
+  }
+
+  /* Side padding keeps section text off the screen edge until the content
+     column (--container-max) is narrower than the viewport. */
+  .front-section>.region {
+    padding: 0 var(--space-xl);
+  }
+}
+
+@media screen and (min-width: 961px) {
+  .front-sections>.region {
+    padding: 0;
+  }
+
+  .front-sections>.region>.block {
+    font-size: 16px;
+  }
+}
+
+@media screen and (min-width: 1153px) {
+  .front-sections {
+    background: transparent;
+  }
+}

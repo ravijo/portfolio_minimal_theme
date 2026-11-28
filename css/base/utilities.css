@@ -1,0 +1,39 @@
+/**
+ * @file
+ * Utility classes.
+ */
+
+.clear::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+img.scale-with-grid {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Text Alignment */
+
+.text-align-justify {
+  text-align: justify;
+  margin: 4%;
+}
+
+.text-align-justify a {
+  word-break: break-all;
+}
+
+/* Justified text leaves wide gaps between words in narrow columns, so it is
+   only used from the desktop breakpoint up. */
+
+.text-align-justify {
+  text-align: left;
+}
+
+@media screen and (min-width: 961px) {
+  .text-align-justify {
+    text-align: justify;
+  }
+}

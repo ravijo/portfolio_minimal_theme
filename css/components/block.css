@@ -1,0 +1,50 @@
+/**
+ * @file
+ * Component: block.
+ */
+
+.sticky-header th {
+  border-bottom: 3px solid var(--color-fieldset-border);
+  padding-right: 1em;
+  text-align: left;
+}
+
+.region-secondary-menu ul li {
+  display: inline-block;
+  background: none;
+  padding: 0 10px;
+  border-right: 1px solid var(--color-secondary-nav-border);
+  line-height: 100%;
+}
+
+.region-secondary-menu ul li:last-child {
+  border: 0;
+  padding-right: 0;
+}
+
+.region-secondary-menu h2 {
+  display: none;
+}
+
+/* Blocks */
+
+.block {
+  margin-bottom: 2%;
+}
+
+.block:last-child {
+  margin: 0;
+}
+
+.block>h2 {
+  margin: 10px 0;
+  padding: 10px 0;
+  overflow: hidden;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+aside .block {
+  padding: 10px 0;
+}

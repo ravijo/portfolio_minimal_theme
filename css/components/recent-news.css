@@ -1,0 +1,93 @@
+/**
+ * @file
+ * Component: recent-news.
+ */
+
+/* Combined margin-bottom styles */
+
+.padding-bottom, .recent-news, .menu-publications .view-grouping, .horizontal-line {
+  margin-bottom: 4%;
+}
+
+/* News Section */
+
+.recent-news {
+  overflow: hidden;
+  position: relative;
+}
+
+/* Ticker: js/recent-news.js appends an aria-hidden copy of the list directly below
+   the original. Both move up by one list height and loop, so the box is never
+   empty. The wrapper keeps the height of the original list. */
+
+@keyframes verticalScroll {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+.recent-news__wrapper--ticker {
+  position: relative;
+  overflow: hidden;
+}
+
+.recent-news .recent-news__wrapper--ticker .recent-news__list {
+  margin-top: 0;
+  margin-bottom: 0;
+  /* Each loop moves one list height; 15s matches the earlier speed. */
+  animation: verticalScroll 15s linear infinite;
+}
+
+.recent-news .recent-news__wrapper--ticker .recent-news__list--copy {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+}
+
+.recent-news .recent-news__list .recent-news__item {
+  transition: background-color var(--transition-base);
+  padding: 5px;
+}
+
+.recent-news .recent-news__list .recent-news__item:hover {
+  opacity: 0.4;
+}
+
+.recent-news:hover .recent-news__wrapper .recent-news__list {
+  animation-play-state: paused;
+}
+
+.region-recent-news>.block {
+  padding: 10px;
+}
+
+/* News */
+
+.recent-news .recent-news__wrapper ul {
+  margin-left: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recent-news .recent-news__wrapper--ticker .recent-news__list {
+    animation: none;
+  }
+
+  .recent-news .recent-news__wrapper--ticker .recent-news__list--copy {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 641px) {
+  .region-recent-news>.block {
+    padding: 0;
+  }
+
+  .recent-news .recent-news__wrapper ul {
+    margin-left: 25px;
+  }
+}

@@ -1,0 +1,288 @@
+/**
+ * @file
+ * Component: navigation.
+ */
+
+/* Navigation */
+
+.site-nav {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: var(--color-bg-dark);
+  z-index: 1;
+}
+
+.primary-nav a {
+  color: var(--color-text-inverse);
+}
+
+.secondary-nav {
+  width: 100%;
+  background: var(--color-menu-bg);
+  overflow: hidden;
+}
+
+.secondary-nav ul.menu {
+  text-align: right;
+  margin: 0;
+  float: right;
+}
+
+.secondary-nav ul.menu li {
+  margin: 0;
+  padding: 0;
+  border-color: var(--color-menu-border);
+  float: left;
+  background: none;
+}
+
+.secondary-nav ul.menu li a {
+  display: block;
+  padding: 5px 13px;
+  color: var(--color-menu-text);
+  font-size: 12px;
+}
+
+.secondary-nav ul.menu li a:hover {
+  text-decoration: none;
+}
+
+.links {
+  color: var(--color-bg-dark);
+  margin-top: 10px;
+}
+
+ul.links {
+  margin: 0;
+}
+
+.region ul.menu li, .region ul.links li, .region .item-list ul li {
+  background: url(../../images/marker.png) no-repeat scroll 4px center transparent;
+  display: inline;
+  list-style: none outside none;
+  margin: 0 0 2px;
+  padding: 0 0 0 15px;
+  text-align: left;
+}
+
+/* Mobile Menu Toggle - checkbox hidden on desktop; media.css makes it
+   visually hidden but focusable below the desktop breakpoint. */
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+/* Hamburger Button - Hidden on desktop */
+
+.mobile-menu-button {
+  display: none;
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  width: 48px;
+  height: 48px;
+  padding: 13px;
+  cursor: pointer;
+  z-index: 10000;
+  background: var(--color-bg-dark);
+  border-radius: var(--radius-sm);
+}
+
+.mobile-menu-button span {
+  display: block;
+  width: 22px;
+  height: 3px;
+  background: var(--color-text-inverse);
+  margin: 3px 0;
+  transition: var(--transition-base);
+  transform-origin: center;
+}
+
+/* Hamburger animation when open */
+
+.mobile-menu-toggle:checked + .mobile-menu-button span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.mobile-menu-toggle:checked + .mobile-menu-button span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle:checked + .mobile-menu-button span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.primary-nav .menu {
+  margin-left: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Mobile Menu Styles */
+
+/* Keep the checkbox focusable: it sits invisibly under the hamburger button. */
+
+.mobile-menu-toggle {
+  display: block;
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mobile-menu-button {
+  display: block;
+}
+
+.mobile-menu-toggle:focus-visible + .mobile-menu-button {
+  outline: 2px solid var(--color-text-inverse);
+  outline-offset: 2px;
+}
+
+/* Mobile menu container */
+
+.primary-nav {
+  position: fixed;
+  top: 0;
+  right: calc(-1 * var(--mobile-menu-width));
+  width: var(--mobile-menu-width);
+  height: 100vh;
+  background: var(--mobile-menu-bg);
+  z-index: 9999;
+  overflow-y: auto;
+  /* Hidden while closed so its links cannot be tabbed to off-screen. */
+  visibility: hidden;
+  transition: right 0.3s ease, visibility 0.3s;
+  padding-top: var(--mobile-menu-padding-top);
+}
+
+/* Show menu when checkbox is checked */
+
+.mobile-menu-toggle:checked ~ .primary-nav {
+  right: 0;
+  visibility: visible;
+}
+
+/* Overlay behind menu */
+
+.mobile-menu-toggle:checked ~ .primary-nav::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--mobile-menu-overlay);
+  z-index: -1;
+}
+
+/* Reset menu to vertical list */
+
+.primary-nav .menu {
+  display: block;
+  width: 100%;
+  background: none;
+}
+
+.primary-nav .menu .menu-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-top: 1px solid var(--mobile-menu-item-border);
+  background: none;
+  text-align: center;
+}
+
+.primary-nav .menu .menu-item a {
+  display: block;
+  padding: 1em 5%;
+  color: var(--color-text-inverse);
+  text-decoration: none;
+  transition: background var(--transition-base);
+}
+
+.primary-nav .menu .menu-item a:hover {
+  background: var(--mobile-menu-item-hover);
+}
+
+/* Submenu styles */
+
+.primary-nav .menu .menu .menu-item a {
+  padding-left: 10%;
+  opacity: 0.75;
+  font-size: 0.9em;
+}
+
+@media screen and (min-width: 961px) {
+  /* Hide mobile menu toggle and button */
+  .mobile-menu-toggle,
+  .mobile-menu-button {
+    display: none;
+  }
+
+  /* Restore desktop menu */
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--color-bg-dark);
+    z-index: 1;
+  }
+
+  .primary-nav {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding-top: 0;
+    background: transparent;
+    overflow-y: visible;
+    visibility: visible;
+  }
+
+  .primary-nav .menu {
+    max-width: var(--container-max);
+    margin: 4px auto 0;
+    display: table;
+    background: url(../../images/line_globalnav.png) no-repeat right center;
+    text-align: center;
+  }
+
+  .primary-nav .menu .menu-item {
+    width: 12.5%;
+    /* No padding here: the link fills the whole cell (see below). */
+    padding: 0;
+    display: table-cell;
+    background: url(../../images/line_globalnav.png) no-repeat left center;
+    text-align: center;
+    border-top: none;
+  }
+
+  /* The whole cell is the click target, not just the text. */
+  .primary-nav .menu .menu-item a {
+    padding: 15px;
+  }
+
+  .primary-nav .menu .menu-item a:hover,
+  .primary-nav .menu .menu-item a:focus-visible {
+    background: var(--mobile-menu-item-hover);
+  }
+
+  .primary-nav a {
+    color: var(--color-text-inverse);
+  }
+}
+
+@media screen and (min-width: 1153px) {
+  .primary-nav .menu {
+    margin-left: initial;
+    padding-left: initial;
+    padding-right: initial;
+  }
+}

@@ -1,0 +1,411 @@
+/**
+ * @file
+ * Element defaults: reset, typography, lists, tables, media. No classes.
+ */
+
+/* Modern CSS Reset */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, div, span, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, code, img, strong, sub, sup, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td, article, aside, footer, header, nav, section {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+article, aside, footer, header, nav, section {
+  display: block;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Base styles */
+
+body {
+  line-height: 140%;
+  color: var(--color-text);
+  font-size: 16px;
+  font-family: 'PT Sans', sans-serif;
+  background: var(--color-bg);
+  text-align: center;
+}
+
+/* Typography */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 400;
+  margin-bottom: 6px;
+  color: var(--color-text);
+}
+
+h1 {
+  font-size: 22px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+h4 {
+  font-size: 14px;
+}
+
+p {
+  margin-bottom: 15px;
+  color: var(--color-text);
+}
+
+/* Links */
+
+a {
+  color: var(--color-primary-dark);
+  text-decoration: none;
+}
+
+/* Links inside running text are underlined: colour alone does not set them
+   apart from the text around them (WCAG link-in-text-block). */
+p a:not(.button) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Lists */
+
+ul {
+  list-style-type: disc;
+  margin-left: 25px;
+  margin-bottom: 12px;
+}
+
+ul ul {
+  list-style-type: square;
+  margin-bottom: 0;
+}
+
+ul ul ul {
+  list-style-type: circle;
+}
+
+ol {
+  list-style-type: decimal;
+  margin-left: 30px;
+  margin-bottom: 24px;
+}
+
+ol ol {
+  list-style: upper-alpha;
+  margin-bottom: 0;
+}
+
+ol ol ol {
+  list-style: lower-roman;
+}
+
+ol ol ol ol {
+  list-style: lower-alpha;
+}
+
+/* Tables */
+
+table {
+  margin-bottom: 15px;
+  width: 100%;
+  background: var(--color-border-light);
+  border: 1px solid var(--color-border-dark);
+}
+
+th, tr, td {
+  vertical-align: middle;
+}
+
+th {
+  background: var(--color-table-header);
+  border-right: 1px solid #c8c7c7;
+  color: var(--color-text-inverse);
+  padding: 10px;
+  font-weight: 700;
+  text-align: left;
+}
+
+td {
+  background: var(--color-bg);
+  color: inherit;
+  text-align: center;
+  padding: 10px;
+  border: 1px solid var(--color-table-hover);
+}
+
+/* Text formatting */
+
+strong, b {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+em, cite {
+  font-style: italic;
+}
+
+mark {
+  background-color: var(--color-highlight);
+  font-style: italic;
+  font-weight: 700;
+}
+
+del {
+  text-decoration: line-through;
+}
+
+abbr, acronym {
+  border-bottom: var(--color-text-muted) 1px dotted;
+  cursor: help;
+}
+
+big {
+  font-size: 1.3em;
+}
+
+ins {
+  background-color: var(--color-highlight);
+  text-decoration: none;
+}
+
+sup {
+  bottom: 1ex;
+}
+
+sub {
+  top: .5ex;
+}
+
+sup, sub {
+  height: 0;
+  line-height: 1;
+  vertical-align: baseline;
+  position: relative;
+  font-size: 10px;
+}
+
+/* Code and pre */
+
+code {
+  background: var(--color-code-bg);
+  text-shadow: 1px 1px var(--color-bg);
+  border: 1px solid var(--color-border-dark);
+  display: block;
+  padding: 7px;
+  margin: 5px 0;
+  border-radius: var(--radius-lg);
+}
+
+pre {
+  background: var(--color-pre-bg);
+  text-shadow: 1px 1px var(--color-bg);
+  border: 1px solid var(--color-border-dark);
+  padding: 7px;
+  margin: 5px 0;
+  border-radius: var(--radius-lg);
+}
+
+/* Quotes */
+
+blockquote, q {
+  quotes: none;
+  border: 1px solid #e2dcdc;
+  background: var(--color-quote-bg) url(../../images/quote.png) no-repeat;
+  padding: 10px 5px 5px 47px;
+  text-shadow: 1px 1px var(--color-bg);
+  margin: 5px 0;
+  border-radius: var(--radius-lg);
+}
+
+blockquote:before, blockquote:after, q:before, q:after {
+  content: '';
+  content: none;
+}
+
+/* Horizontal rule */
+
+hr {
+  border: none;
+  border-top: var(--color-menu-text) 1px solid;
+}
+
+/* Definition lists */
+
+dt {
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+dd {
+  margin-left: 30px;
+  margin-bottom: 24px;
+}
+
+/* Media elements */
+
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+video {
+  display: block;
+}
+
+audio {
+  max-width: 100%;
+}
+
+/* Forms */
+
+fieldset {
+  background: var(--color-bg);
+  border: 1px solid var(--color-fieldset-border);
+  margin-top: 10px;
+  margin-bottom: 32px;
+  padding: 0 0 10px;
+  position: relative;
+  top: 12px;
+  border-radius: var(--radius-md);
+}
+
+fieldset legend {
+  background: var(--color-table-hover);
+  border: 1px solid var(--color-fieldset-border);
+  border-bottom: none;
+  display: block;
+  height: 2em;
+  left: -1px;
+  line-height: 2;
+  padding: 0;
+  position: absolute;
+  text-indent: 10px;
+  text-shadow: 0 1px 0 var(--color-bg);
+  top: -12px;
+  width: 100%;
+}
+
+input {
+  margin: 2px 0;
+}
+
+/* Article styling */
+
+article {
+  background: inherit;
+  overflow: hidden;
+  margin-bottom: var(--space-xl);
+  padding: 0 var(--space-xl);
+  border-radius: var(--radius-sm);
+}
+
+/* Base Styles (Mobile - < 641px) */
+
+/* Black background and frame - applied to all sizes up to 1152px. The frame
+   is thinner on phones (15px from the tablet breakpoint). Body text is 16px at
+   every width. */
+
+body {
+  background: var(--color-bg-dark);
+  margin: 8px;
+  font-size: 16px;
+}
+
+/* Tables are shrunk to fit narrow screens. Publications and project and award
+   captions keep the body size so they stay readable. */
+
+td {
+  font-size: 13px;
+}
+
+td {
+  padding: 0;
+}
+
+/* Content containers */
+
+article {
+  padding: 10px;
+}
+
+/* Form fixes for mobile - prevent inputs from extending beyond viewport */
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+textarea,
+select {
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 641px) {
+  body {
+    margin: 15px;
+    line-height: 150%;
+  }
+
+  td {
+    padding: 10px;
+  }
+
+  article {
+    padding: 0 var(--space-xl);
+  }
+
+  /* Reset form inputs to auto width for desktop */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="password"],
+  input[type="search"],
+  textarea,
+  select {
+    width: auto;
+  }
+}
+
+@media screen and (min-width: 1153px) {
+  body {
+    background: var(--color-bg);
+    margin: 0;
+  }
+}

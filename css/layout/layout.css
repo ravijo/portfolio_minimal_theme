@@ -1,0 +1,118 @@
+/**
+ * @file
+ * Page structure: main wrapper, content column and sidebars.
+ */
+
+/* Layout */
+
+.layout-main {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  clear: both;
+  overflow: hidden;
+}
+
+.layout-main__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.layout-main-wrapper {
+  overflow: hidden;
+  padding: var(--space-xl) 0 0 0;
+  background: var(--color-bg-gray);
+}
+
+.layout-content-wrapper {
+  float: left;
+  width: 100%;
+}
+
+.layout-content-wrapper .layout-content {
+  display: inline;
+  margin-bottom: 10px;
+  float: right;
+  width: 100%;
+}
+
+.layout-content {
+  padding: 0 5px;
+  text-align: center;
+}
+
+.layout-sidebar-first {
+  float: left;
+}
+
+.layout-sidebar-second {
+  float: right;
+}
+
+/* Layout variations */
+
+.layout-two-sidebars .layout-content-wrapper {
+  width: 79%;
+}
+
+.layout-two-sidebars .layout-content {
+  width: 73%;
+}
+
+.layout-two-sidebars .layout-sidebar-first {
+  width: 24%;
+}
+
+.layout-two-sidebars .layout-sidebar-second {
+  width: 19%;
+}
+
+.layout-one-sidebar--first .layout-content-wrapper {
+  width: 100%;
+}
+
+.layout-one-sidebar--first .layout-content {
+  width: 73%;
+}
+
+.layout-one-sidebar--first .layout-sidebar-first {
+  width: 24%;
+}
+
+.layout-one-sidebar--second .layout-content-wrapper {
+  width: 75%;
+}
+
+.layout-one-sidebar--second .layout-content {
+  width: 100%;
+}
+
+.layout-one-sidebar--second .layout-sidebar-second {
+  width: 22%;
+}
+
+/* Utility classes */
+
+.layout-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+/* Content wrapper. The front page is made of full sections, so a minimum
+   height there only leaves an empty band below the main content. */
+
+.layout-main-wrapper {
+  min-height: var(--content-min-height, 400px);
+}
+
+@media screen and (min-width: 641px) {
+  .layout-main-wrapper {
+    padding-top: 10px;
+  }
+}
+
+@media screen and (min-width: 961px) {
+  .layout-main-wrapper {
+    padding-top: var(--space-xl);
+  }
+}

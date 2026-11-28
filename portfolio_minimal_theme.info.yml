@@ -3,7 +3,7 @@ type: theme
 description: 'A responsive theme originally designed for Drupal 7, now upgraded for Drupal 10/11.'
 base theme: false
 core_version_requirement: ^10 || ^11
-version: '2.0'
+version: '3.0'
 
 # Assets
 favicon: favicon.ico
@@ -18,15 +18,16 @@ libraries:
 # Regions
 regions:
   page_top: 'Page top'
-  main_menu: 'Main menu'
+  secondary_menu: 'Secondary menu'
+  primary_menu: 'Primary menu'
   breadcrumb: 'Breadcrumb'
   content: 'Content'
   sidebar_first: 'First Sidebar'
   sidebar_second: 'Second Sidebar'
-  aboutme: 'About me'
+  about_me: 'About me'
   recent_news: 'Recent news'
-  myworks: 'My works'
-  keyskills: 'Key skills'
+  my_works: 'My works'
+  key_skills: 'Key skills'
   education: 'Education'
   awards: 'Awards'
   resume: 'Resume'
@@ -37,5 +38,3 @@ regions:
 features:
   - logo
   - favicon
-  - name
-  - slogan

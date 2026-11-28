@@ -27,117 +27,120 @@
  *   page's path (e.g. node/12345 and node/12345/revisions, but not
  *   comment/reply/12345).
  *
- * Regions:
- * - page.header: Items for the header region.
+ * Theme variables (see portfolio_minimal_theme_preprocess_page()):
+ * - logo, site_name, site_slogan: Site identity.
+ * - show_breadcrumbs: Whether the breadcrumb region should be printed.
+ * - social_links and the *_url variables: Footer social icons.
+ *
+ * Regions (declared in portfolio_minimal_theme.info.yml):
+ * - page.secondary_menu: Items for the secondary (user) menu region.
  * - page.primary_menu: Items for the primary menu region.
- * - page.secondary_menu: Items for the secondary menu region.
- * - page.highlighted: Items for the highlighted content region.
- * - page.help: Dynamic help text, mostly for admin pages.
- * - page.content: The main content of the current page.
+ * - page.breadcrumb: Items for the breadcrumb region.
+ * - page.content: The main content of the current page. Status messages,
+ *   page title, local tasks, help and local actions are blocks and belong
+ *   here.
  * - page.sidebar_first: Items for the first sidebar.
  * - page.sidebar_second: Items for the second sidebar.
- * - page.footer: Items for the footer region.
- * - page.breadcrumb: Items for the breadcrumb region.
+ * - page.about_me, page.recent_news, page.my_works, page.key_skills,
+ *   page.education, page.awards, page.resume, page.contact: Front page
+ *   sections, printed only when is_front is true.
  *
  * @see template_preprocess_page()
  * @see html.html.twig
  */
 #}
 
-{# Start user-menu-wrapper #}
-<div class="user-menu-wrapper">
-  <div class="full-wrap">{{ page.user_menu }}</div>
-</div>
-{# End user-menu-wrapper #}
+{# Start secondary-nav #}
+{% if page.secondary_menu %}
+  <div class="secondary-nav">
+    <div class="layout-container">{{ page.secondary_menu }}</div>
+  </div>
+{% endif %}
+{# End secondary-nav #}
 
-{# Start menu-wrap #}
-<div class="menu-wrap">
+{# Start site-nav #}
+<div class="site-nav">
   {# Add checkbox and hamburger button #}
-  <input type="checkbox" id="mobile-menu-toggle" class="mobile-menu-toggle" />
-  <label for="mobile-menu-toggle" class="mobile-menu-button">
+  <input type="checkbox" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="{{ 'Toggle main menu'|t }}" />
+  <label for="mobile-menu-toggle" class="mobile-menu-button" aria-hidden="true">
     <span></span>
     <span></span>
     <span></span>
   </label>
 
-  <nav id="main-menu" role="navigation" class="full-wrap clearfix">
-    <div class="menu-navigation-container">{{ page.main_menu }}</div>
+  <nav class="primary-nav layout-container clearfix">
+    <div class="primary-nav__inner">{{ page.primary_menu }}</div>
     <div class="clear"></div>
   </nav>
 </div>
-{# End menu-wrap #}
+{# End site-nav #}
 
-{# Start siteheader #}
-<header class="siteheader" role="banner">
-  <div class="minimal animate__bounce">
+{# Skip-link target (link in html.html.twig). On the front page the site name
+   below is the page heading, so the target is here, after the menu. #}
+{% if is_front %}
+  <a id="main-content" tabindex="-1"></a>
+{% endif %}
+
+{# Start site-header #}
+<header class="site-header">
+  <div class="site-branding js-animate animate__bounce">
     {% if logo %}
-      <div id="logo">
-        <a href="{{ front_page }}" title="{{ 'Home'|t }}"><img alt="Passport size picture of {{ site_name }}" src="{{ logo }}" /></a>
+      <div class="site-branding__logo">
+        <a href="{{ front_page }}" title="{{ 'Home'|t }}"><img alt="Passport size picture of {{ site_name }}" src="{{ logo }}"{% if logo_srcset %} srcset="{{ logo_srcset }}" sizes="{{ logo_sizes }}"{% endif %}{% if logo_width %} width="{{ logo_width }}" height="{{ logo_height }}"{% endif %} /></a>
       </div>
     {% endif %}
 
-    <h1 id="site-title">
+    {# The site name is the page heading only where no page title is shown. #}
+    {% set site_title_tag = is_front ? 'h1' : 'div' %}
+    <{{ site_title_tag }} class="site-branding__name">
       <a href="{{ front_page }}" title="{{ 'Home'|t }}">{{ site_name }}</a>
       {% if site_slogan %}
-        <div id="site-description">{{ site_slogan }}</div>
+        <span class="site-branding__slogan">{{ site_slogan }}</span>
       {% endif %}
-    </h1>
+    </{{ site_title_tag }}>
   </div>
 </header>
-{# End siteheader #}
+{# End site-header #}
 
-{# Start front-blocks #}
-<div class="front-blocks">
+{# Start front-sections #}
+<div class="front-sections">
   {% if is_front %}
-    <div class="toplayer"></div>
-    <div class="frontblockwrap">{{ page.aboutme }}</div>
+    <div class="front-backdrop"></div>
+    <div class="front-section">{{ page.about_me }}</div>
     {{ page.recent_news }}
-    <div class="frontblockwrap">{{ page.myworks }}</div>
-    <div class="frontblockwrap minimal animate__bounceInUp">{{ page.keyskills }}</div>
-    <div class="frontblockwrap">{{ page.education }}</div>
-    <div class="frontblockwrap minimal animate__bounceInDown">{{ page.awards }}</div>
+    <div class="front-section">{{ page.my_works }}</div>
+    <div class="front-section js-animate animate__bounceInUp">{{ page.key_skills }}</div>
+    <div class="front-section">{{ page.education }}</div>
+    <div class="front-section js-animate animate__bounceInDown">{{ page.awards }}</div>
   {% endif %}
 </div>
-{# End front-blocks #}
+{# End front-sections #}
 
-{# Start content-wrap #}
-<div class="content-wrap">
+{# Start layout-main-wrapper #}
+<div class="layout-main-wrapper">
   {# Start main #}
-  <main role="main">
-    <a id="main-content" tabindex="-1">{# link is in html.html.twig #}</a>
+  <main>
+    {% if not is_front %}
+      <a id="main-content" tabindex="-1">{# link is in html.html.twig #}</a>
+    {% endif %}
 
     {# Start content #}
-    <div id="container">
-      {# Start content-wrap #}
-      <div class="container-wrap">
-        {# Start content-sidebar-wrap #}
-        <div class="content-sidebar-wrap">
+    <div class="layout-main">
+      {# Start layout-main__inner #}
+      <div class="layout-main__inner">
+        {# Start layout-content-wrapper #}
+        <div class="layout-content-wrapper">
           {# Start sidebar_first #}
           {% if page.sidebar_first %}
-            <aside id="sidebar-first" role="complementary">{{ page.sidebar_first }}</aside>
+            <aside class="layout-sidebar-first">{{ page.sidebar_first }}</aside>
           {% endif %}
           {# End sidebar_first #}
 
           {# Start content #}
-          <div id="content">
-            <section id="post-content" role="main">
-              {{ page.messages }}
-              {{ page.title_prefix }}
-
-              {% if page.title %}
-                <h1 class="page-title">{{ page.title }}</h1>
-              {% endif %}
-
-              {{ page.title_suffix }}
-
-              {% if tabs['#primary'] %}
-                <div class="tabs-wrapper">{{ page.tabs }}</div>
-              {% endif %}
-
-              {{ page.help }}
-
-              {% if page.action_links %}
-                <ul class="action-links">{{ page.action_links }}</ul>
+          <div class="layout-content">
+            <section class="main-content">
+              {% if show_breadcrumbs %}
+                {{ page.breadcrumb }}
               {% endif %}
 
               {{ page.content }}
@@ -145,98 +148,98 @@
           </div>
           {# End content #}
         </div>
-        {# End content-sidebar-wrap #}
+        {# End layout-content-wrapper #}
 
         {# Start sidebar_second #}
         {% if page.sidebar_second %}
-          <aside id="sidebar-second" role="complementary">{{ page.sidebar_second }}</aside>
+          <aside class="layout-sidebar-second">{{ page.sidebar_second }}</aside>
         {% endif %}
         {# End sidebar_second #}
       </div>
-      {# End content-wrap #}
+      {# End layout-main__inner #}
     </div>
     {# End content #}
   </main>
   {# End main #}
 </div>
-{# End content-wrap #}
+{# End layout-main-wrapper #}
 
-{# Start front-blocks #}
-<div class="front-blocks">
+{# Start front-sections #}
+<div class="front-sections">
   {% if is_front %}
-    <div class="frontblockwrap minimal animate__bounceInUp">{{ page.resume }}</div>
-    <div class="frontblockwrap">{{ page.contact }}</div>
+    <div class="front-section js-animate animate__bounceInUp">{{ page.resume }}</div>
+    <div class="front-section">{{ page.contact }}</div>
   {% endif %}
 </div>
-{# End front-blocks #}
+{# End front-sections #}
 
 {# Start footer #}
-<div id="footer">
-  <div class="footer_credit">
-    <div class="social-media-wrap">
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__social">
       {% if social_links %}
-        <span class="social-icons">
+        <div class="social-icons">
           <ul>
             {% if rss_url %}
               <li>
-                <a class="rss" href="{{ rss_url }}" target="_blank" rel="me"><i class="fa-solid fa-rss"></i></a>
+                <a class="social-icons__link social-icons__link--rss" href="{{ rss_url }}" target="_blank" rel="me noopener" aria-label="{{ 'RSS'|t }}">{{ source('@portfolio_minimal_theme/icons/rss.svg') }}</a>
               </li>
             {% endif %}
 
             {% if github_url %}
               <li>
-                <a class="github" href="{{ github_url }}" target="_blank" rel="me"><i class="fa-brands fa-github"></i></a>
+                <a class="social-icons__link social-icons__link--github" href="{{ github_url }}" target="_blank" rel="me noopener" aria-label="{{ 'GitHub'|t }}">{{ source('@portfolio_minimal_theme/icons/github.svg') }}</a>
               </li>
             {% endif %}
 
             {% if twitter_url %}
               <li>
-                <a class="twitter" href="{{ twitter_url }}" target="_blank" rel="me"><i class="fa-brands fa-x-twitter"></i></a>
+                <a class="social-icons__link social-icons__link--twitter" href="{{ twitter_url }}" target="_blank" rel="me noopener" aria-label="{{ 'X (Twitter)'|t }}">{{ source('@portfolio_minimal_theme/icons/x-twitter.svg') }}</a>
               </li>
             {% endif %}
 
             {% if facebook_url %}
               <li>
-                <a class="fb" href="{{ facebook_url }}" target="_blank" rel="me"><i class="fa-brands fa-facebook-f"></i></a>
+                <a class="social-icons__link social-icons__link--facebook" href="{{ facebook_url }}" target="_blank" rel="me noopener" aria-label="{{ 'Facebook'|t }}">{{ source('@portfolio_minimal_theme/icons/facebook-f.svg') }}</a>
               </li>
             {% endif %}
 
             {% if google_plus_url %}
               <li>
-                <a class="gplus" href="{{ google_plus_url }}" target="_blank" rel="me"><i class="fa-brands fa-google-plus"></i></a>
+                <a class="social-icons__link social-icons__link--google-plus" href="{{ google_plus_url }}" target="_blank" rel="me noopener" aria-label="{{ 'Google+'|t }}">{{ source('@portfolio_minimal_theme/icons/google-plus.svg') }}</a>
               </li>
             {% endif %}
 
             {% if linkedin_url %}
               <li>
-                <a class="linkedin" href="{{ linkedin_url }}" target="_blank" rel="me"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a class="social-icons__link social-icons__link--linkedin" href="{{ linkedin_url }}" target="_blank" rel="me noopener" aria-label="{{ 'LinkedIn'|t }}">{{ source('@portfolio_minimal_theme/icons/linkedin-in.svg') }}</a>
               </li>
             {% endif %}
 
             {% if pinterest_url %}
               <li>
-                <a class="pinterest" href="{{ pinterest_url }}" target="_blank" rel="me"><i class="fa-brands fa-pinterest"></i></a>
+                <a class="social-icons__link social-icons__link--pinterest" href="{{ pinterest_url }}" target="_blank" rel="me noopener" aria-label="{{ 'Pinterest'|t }}">{{ source('@portfolio_minimal_theme/icons/pinterest.svg') }}</a>
               </li>
             {% endif %}
 
             {% if youtube_url %}
               <li>
-                <a class="youtube" href="{{ youtube_url }}" target="_blank" rel="me"><i class="fa-brands fa-youtube"></i></a>
+                <a class="social-icons__link social-icons__link--youtube" href="{{ youtube_url }}" target="_blank" rel="me noopener" aria-label="{{ 'YouTube'|t }}">{{ source('@portfolio_minimal_theme/icons/youtube.svg') }}</a>
               </li>
             {% endif %}
           </ul>
-        </span>
+        </div>
       {% endif %}
     </div>
 
-    <div id="copyright">
-      <div class="copyright">{{ 'Copyright'|t }}
+    <div class="site-footer__copyright">
+      <div class="site-footer__copyright-text">{{ 'Copyright'|t }}
         &copy;
         {{ 'now'|date('Y') }},
         {{ site_name }}</div>
-      <div class="credits">{{ 'Website designed and developed by '|t }}
+      <div class="site-footer__credits">{{ 'Website designed and developed by '|t }}
         {{ site_name }}</div>
     </div>
   </div>
-</div>
+</footer>
 {# End footer #}

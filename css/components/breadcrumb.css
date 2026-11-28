@@ -1,0 +1,26 @@
+/**
+ * @file
+ * Component: breadcrumb.
+ */
+
+/* Breadcrumbs */
+
+/* Type scale: body text 16px, small text (breadcrumb, published date) 14px. */
+
+.breadcrumb {
+  margin: 0;
+  font-size: 14px;
+}
+
+.breadcrumb ol {
+  list-style: none;
+  margin: 0;
+}
+
+.breadcrumb li {
+  display: inline;
+}
+
+.breadcrumb li + li::before {
+  content: " > ";
+}

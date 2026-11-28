@@ -1,0 +1,19 @@
+/**
+ * @file
+ * Component: content.
+ */
+
+.feature {
+  text-align: center;
+}
+
+.feature i {
+  padding: 26px;
+  font-size: 58px;
+  margin: 0 auto;
+  border-radius: var(--radius-full);
+  width: 110px;
+  text-align: center;
+  height: 110px;
+  margin: 3% 0;
+}

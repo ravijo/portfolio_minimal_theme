@@ -1,0 +1,132 @@
+/**
+ * @file
+ * Component: portfolio.
+ */
+
+.region-my-works .projects,
+.region-my-works .projects__list:last-child {
+  margin-bottom: 0;
+}
+
+/* Custom Styles */
+
+.portfolio, .awards, .projects {
+  overflow: hidden;
+  margin-bottom: var(--space-xl);
+}
+
+.projects, .awards {
+  background: inherit;
+  border: 0;
+}
+
+.awards {
+  background: var(--color-accent-green);
+}
+
+/* Portfolio Section */
+
+.portfolio__item {
+  float: left;
+  width: 33%;
+}
+
+/* Combined image styles */
+
+.portfolio__item img, .projects__list img {
+  max-width: 98%;
+  border: 2px solid;
+  transition: opacity var(--transition-slow);
+}
+
+/* All images with hover effect */
+
+.portfolio__item img:hover, .projects__item img:hover, .awards__item img:hover {
+  opacity: 0.4;
+}
+
+/* Combined flex container styles */
+
+.projects__list, .awards__list {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Combined flex item styles */
+
+.projects__item, .awards__item {
+  flex: 1;
+  text-align: center;
+}
+
+.awards__item img {
+  border-radius: var(--radius-full);
+  border: 2px solid;
+}
+
+/* Background and Layout */
+
+.front-backdrop {
+  background: url(../../images/background.webp) right no-repeat;
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  z-index: -1;
+}
+
+.front-backdrop {
+  all: unset;
+}
+
+/* Layout adjustments */
+
+.portfolio__item {
+  width: 100%;
+}
+
+/* Flexbox to column layout for mobile */
+
+.projects__list, .awards__list {
+  flex-direction: column;
+  align-items: center;
+}
+
+.projects__item, .awards__item {
+  width: 100%;
+}
+
+@media screen and (min-width: 641px) {
+  td, .publications, .projects__list, .awards__list {
+    font-size: 16px;
+  }
+
+  .portfolio__item {
+    width: 33%;
+  }
+
+  /* Change to row layout for tablet and above */
+  .projects__list, .awards__list {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .projects__item,
+  .awards__item {
+    width: auto;
+  }
+}
+
+@media screen and (min-width: 1153px) {
+  .front-backdrop {
+    all: initial;
+    background: url(../../images/background.webp) right no-repeat;
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 100%;
+    z-index: -1;
+  }
+}

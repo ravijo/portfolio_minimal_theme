@@ -23,13 +23,18 @@
  * @see template_preprocess_html()
  */
 #}
+{% set has_sidebar_first = page.sidebar_first is not empty %}
+{% set has_sidebar_second = page.sidebar_second is not empty %}
 {%
   set body_classes = [
     logged_in ? 'user-logged-in',
-    not root_path ? 'path-frontpage front' : 'not-front path-' ~ root_path|clean_class,
+    not root_path ? 'path-frontpage' : 'path-' ~ root_path|clean_class,
     node_type ? 'page-node-type-' ~ node_type|clean_class,
     db_offline ? 'db-offline',
-    page.sidebar_first is not empty and page.sidebar_second is not empty ? 'two-sidebars',
+    has_sidebar_first and has_sidebar_second ? 'layout-two-sidebars',
+    has_sidebar_first and not has_sidebar_second ? 'layout-one-sidebar layout-one-sidebar--first',
+    has_sidebar_second and not has_sidebar_first ? 'layout-one-sidebar layout-one-sidebar--second',
+    not has_sidebar_first and not has_sidebar_second ? 'layout-no-sidebars',
   ]
 %}
 <!DOCTYPE html>
@@ -37,10 +42,6 @@
   <head>
     <head-placeholder token="{{ placeholder_token|raw }}">
     <title>{{ head_title|safe_join(' | ') }}</title>
-    {# Preconnect hints #}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <css-placeholder token="{{ placeholder_token|raw }}">
     <js-placeholder token="{{ placeholder_token|raw }}">
   </head>

@@ -1,0 +1,117 @@
+/**
+ * @file
+ * Component: site-header.
+ */
+
+/* Header */
+
+.site-header {
+  background: var(--color-primary);
+  text-align: center;
+  padding: 150px 0;
+  font-size: 26px;
+  box-shadow: var(--shadow-header);
+}
+
+/* An h1 on the front page, a div elsewhere: restate the heading styles. */
+
+.site-branding__name {
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 400;
+  color: var(--color-text);
+  font-size: 38px;
+  margin: var(--space-xl) 0;
+}
+
+.site-branding__name a {
+  font-size: 42px;
+  margin: 10px 0;
+  display: block;
+  /* Dark on the teal header, like the slogan: 7:1 (WCAG AA). */
+  color: var(--color-text);
+  line-height: 100%;
+}
+
+.site-branding__name a:hover {
+  text-decoration: none;
+}
+
+.site-branding__slogan {
+  display: block;
+  font-size: 23px;
+  margin: 0;
+  line-height: 100%;
+}
+
+/* height: auto keeps the aspect ratio from the width/height attributes, which
+   reserve the logo's space while it loads. */
+
+.site-branding__logo img {
+  max-width: 300px;
+  height: auto;
+  border-radius: var(--radius-full);
+}
+
+/* Not Front Page Styles */
+
+body:not(.path-frontpage) .site-branding__name, body:not(.path-frontpage) .site-branding__name a, body:not(.path-frontpage) .site-header {
+  margin: 0;
+}
+
+body:not(.path-frontpage) .site-header {
+  font-size: 12px;
+  padding: 0 0 var(--space-xl) 0;
+}
+
+body:not(.path-frontpage) .site-branding__logo img {
+  width: 50px;
+  margin: 70px 0 0 0;
+}
+
+body:not(.path-frontpage) .site-branding__name a {
+  font-size: 22px;
+}
+
+body:not(.path-frontpage) .site-branding__slogan {
+  font-size: 16px;
+}
+
+/* Header adjustments using CSS variables */
+
+.site-header {
+  padding: var(--header-padding, 80px) 0;
+}
+
+.site-branding__logo img, .region-about-me img {
+  max-width: var(--logo-max-width, 75%);
+}
+
+.site-branding__name a {
+  font-size: var(--title-font-size, 28px);
+  margin: 8px 0;
+}
+
+.site-branding__slogan {
+  font-size: var(--description-font-size, 16px);
+  margin: 0;
+}
+
+@media screen and (min-width: 641px) {
+  .site-header {
+    box-shadow: none;
+  }
+
+  .site-branding__name a {
+    margin: 10px 0;
+  }
+
+  .site-branding__slogan {
+    margin: 0;
+  }
+}
+
+@media screen and (min-width: 961px) {
+  .site-header {
+    box-shadow: var(--shadow-header);
+  }
+}

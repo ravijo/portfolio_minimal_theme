@@ -1,46 +1,60 @@
+# All assets are self-hosted: no third-party requests, so nothing external
+# blocks rendering. 
+#
+# CSS follows the Drupal CSS architecture (SMACSS): Drupal loads the
+# categories in the order base, layout, component, then the files in the order
+# listed. Each file keeps its own media queries (mobile first: 641px, 961px,
+# 1153px). Components are listed in their original cascade order; a later
+# file wins over an earlier one at equal specificity.
 global-styling:
   version: VERSION
   css:
-    theme:
-      css/style.css: {}
-      css/media.css: {}
+    base:
+      css/base/variables.css: {}
+      css/base/fonts.css: {}
+      css/base/elements.css: {}
+      css/base/utilities.css: {}
+    layout:
+      css/layout/layout.css: {}
+    component:
+      css/components/block.css: {}
+      css/components/site-header.css: {}
+      css/components/skip-link.css: {}
+      css/components/navigation.css: {}
+      css/components/breadcrumb.css: {}
+      css/components/forms.css: {}
+      css/components/node.css: {}
+      css/components/pager.css: {}
+      css/components/site-footer.css: {}
+      css/components/front-sections.css: {}
+      css/components/portfolio.css: {}
+      css/components/content.css: {}
+      css/components/messages.css: {}
+      css/components/recent-news.css: {}
+      css/components/publications.css: {}
+      css/components/file.css: {}
+      css/components/animations.css: {}
   dependencies:
     - core/drupal
-    - portfolio_minimal_theme/animate
-    - portfolio_minimal_theme/font-awesome
 
+# JavaScript: one file per component, plain JS (no jQuery). No "defer"
+# attribute: Drupal already loads these at the end of the page, and files with
+# attributes are left out of JS aggregation.
 global-scripts:
   version: VERSION
   js:
-    js/custom.js:
-      attributes:
-        defer: true
+    js/animations.js: {}
+    js/social-icons.js: {}
   dependencies:
-    - core/jquery
     - core/drupal
-    - portfolio_minimal_theme/wow-js
+    - core/once
 
-wow-js:
-  version: 1.1.2
+# Attached only where the home_recent_news View renders, in
+# portfolio_minimal_theme_preprocess_views_view().
+recent-news:
+  version: VERSION
   js:
-    https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js:
-      type: external
-      minified: true
-      attributes:
-        defer: true
-
-animate:
-  version: 4.1.1
-  css:
-    theme:
-      https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css:
-        type: external
-        minified: true
-
-font-awesome:
-  version: 7.0.1
-  css:
-    theme:
-      https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css:
-        type: external
-        minified: true
+    js/recent-news.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

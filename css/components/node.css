@@ -1,0 +1,73 @@
+/**
+ * @file
+ * Component: node.
+ */
+
+/* Nodes */
+
+.node {
+  margin: 0 0 var(--space-xl) 0;
+}
+
+.node__title, .page-title {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.node__title a {
+  color: var(--color-bg-dark);
+}
+
+.node__submitted {
+  font-size: 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-light-gray);
+  border: 1px solid var(--color-border-light);
+  clear: both;
+  color: var(--color-menu-border);
+  display: inline-block;
+  margin-bottom: 5px;
+  padding: 2px 8px;
+}
+
+/* Blog */
+
+.path-blog article {
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid #F0F0F0;
+  margin-bottom: var(--space-xl);
+}
+
+.path-blog article footer {
+  padding: 10px 15px;
+  border: 1px solid var(--color-social-bg);
+}
+
+a.read-more {
+  background: var(--color-read-more);
+  padding: 5px 9px;
+  text-decoration: none;
+  margin: 10px 0;
+  border: 0 !important;
+}
+
+a.read-more:hover {
+  background: var(--color-read-more-hover);
+}
+
+.node__meta article {
+  margin: 0;
+}
+
+/* Mobile-specific overrides */
+
+.node {
+  margin: 10px 0;
+}
+
+@media screen and (min-width: 641px) {
+  /* Reset mobile styles back to desktop defaults */
+  .node {
+    margin: 0 0 var(--space-xl) 0;
+  }
+}

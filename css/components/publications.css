@@ -1,0 +1,38 @@
+/**
+ * @file
+ * Component: publications.
+ */
+
+/* Publications Section */
+
+.menu-publications h2, .menu-publications h3, .menu-publications .view-grouping-header {
+  font-weight: 700;
+}
+
+.menu-publications .view-grouping-header {
+  font-size: large;
+}
+
+.menu-publications .view-grouping, .horizontal-line {
+  border-bottom: 2px solid gray;
+}
+
+.menu-publications__list p {
+  margin-bottom: 0;
+}
+
+.menu-publications__list li {
+  margin-bottom: 15px;
+}
+
+/* Publications */
+
+.menu-publications {
+  padding-right: 5%;
+}
+
+@media screen and (min-width: 641px) {
+  .menu-publications {
+    padding-right: 0;
+  }
+}

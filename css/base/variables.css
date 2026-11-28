@@ -1,0 +1,137 @@
+/**
+ * @file
+ * Design tokens: colours, spacing, sizes. Breakpoint overrides at the end.
+ */
+
+/* CSS Custom Properties */
+
+:root {
+  /* Colors - Primary */
+  --color-primary: #2DD6B5;
+  /* Link colour: 4.7:1 or better on every page background (WCAG AA). */
+  --color-primary-dark: #0D7462;
+  --color-secondary: #f07a5c;
+  --color-secondary-light: #f1a693;
+  --color-accent-green: #BAF5D9;
+  --color-accent-blue: #283A4D;
+  /* Colors - Text */
+  --color-text: #333;
+  --color-text-muted: #999;
+  --color-text-inverse: #fff;
+  /* Colors - Background */
+  --color-bg: #fff;
+  --color-bg-alt: #f2f2f2;
+  --color-bg-dark: #000;
+  --color-bg-gray: #EAEAEA;
+  --color-bg-light-gray: #f7f7f7;
+  /* Colors - Borders */
+  --color-border: #ddd;
+  --color-border-light: #ececec;
+  --color-border-dark: #bbb;
+  /* Colors - Navigation, Menus */
+  --color-menu-bg: #1F2F41;
+  --color-menu-border: #383838;
+  --color-menu-text: #eee;
+  --color-secondary-nav-border: #636363;
+  /* Colors - Tables */
+  --color-table-header: #2E3D4A;
+  --color-table-hover: #dbdbdb;
+  /* Colors - Code, Pre */
+  --color-code-bg: #fafafa;
+  --color-pre-bg: #d8d8d8;
+  /* Colors - Quotes, Highlights */
+  --color-quote-bg: #faf7f7;
+  --color-highlight: #fdfc9b;
+  /* Colors - Forms */
+  --color-fieldset-border: #ccc;
+  /* Colors - Buttons */
+  --color-read-more: #00AC00;
+  --color-read-more-hover: green;
+  /* Colors - Pagination */
+  --color-pager-current: #FFFFFF; /* White chips: link colour at 5.7:1. */
+  /* Colors - Social Media */
+  --color-social-icon: #777;
+  --color-social-bg: #E7E7E7;
+  /* Colors - Success, Error, Warning */
+  /* Buttons: white text at 5.7:1 (WCAG AA). */
+  --color-success: #0D7462;
+  --color-success-hover: #0A5C4E;
+  --color-success-bg: #F8FFF0;
+  --color-success-border: #BE7;
+  --color-error: #EC7F58;
+  --color-error-bg: #FEF5F1;
+  --color-warning: #ED5;
+  --color-warning-bg: #FFFCE5;
+  /* Spacing Scale */
+  --space-xs: 0.25rem;
+  /* 4px */
+  --space-sm: 0.5rem;
+  /* 8px */
+  --space-md: 1rem;
+  /* 16px */
+  --space-lg: 1.5rem;
+  /* 24px */
+  --space-xl: 2rem;
+  /* 32px */
+  --space-2xl: 3rem;
+  /* 48px */
+  --space-3xl: 4rem;
+  /* 64px */
+  /* Container Widths */
+  --container-max: 1024px;
+  /* Border Radius */
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 7px;
+  --radius-full: 50%;
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-header: 0 6px 0 #E4E4E4;
+  /* Mobile Menu */
+  --mobile-menu-bg: #0c1923;
+  --mobile-menu-width: 280px;
+  --mobile-menu-padding-top: 60px;
+  --mobile-menu-overlay: rgba(0, 0, 0, 0.5);
+  --mobile-menu-item-border: rgba(255, 255, 255, 0.1);
+  --mobile-menu-item-hover: rgba(255, 255, 255, 0.1);
+  /* Responsive Design Variables - Mobile defaults (< 768px) */
+  --header-padding: 80px;
+  --logo-max-width: 75%;
+  --title-font-size: 28px;
+  --description-font-size: 16px;
+  --social-icon-size: 30px;
+  --social-icon-font: 15px;
+  --social-icon-margin: 20px;
+  --content-min-height: 400px;
+  --block-margin: 10px;
+  --block-region-margin: 30px;
+
+  /* Animations (components/animations.css), as in animate.css 4. */
+  --animate-duration: 1s;
+}
+
+@media screen and (min-width: 641px) {
+  :root {
+    --header-padding: 150px;
+    --logo-max-width: 300px;
+    --title-font-size: 42px;
+    --description-font-size: 23px;
+    --social-icon-size: 55px;
+    --social-icon-font: 27px;
+    --social-icon-margin: 50px;
+    --content-min-height: 500px;
+    --block-margin: 0;
+    --block-region-margin: 100px;
+  }
+}
+
+@media screen and (min-width: 961px) {
+  :root {
+    --content-min-height: 600px;
+  }
+}

@@ -1,0 +1,104 @@
+/**
+ * @file
+ * Component: site-footer.
+ */
+
+/* Footer */
+
+.site-footer {
+  overflow: auto;
+  margin: 0 auto;
+}
+
+.site-footer__copyright {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.site-footer__copyright>div {
+  margin: var(--space-xl) 0;
+  /* Dark on the salmon background: 6.4:1 (WCAG AA). */
+  color: var(--color-text);
+  text-align: center;
+}
+
+.site-footer__inner {
+  background: var(--color-secondary-light);
+  overflow: hidden;
+}
+
+.site-footer ul {
+  margin: 0;
+}
+
+/* Social media */
+
+.site-footer__social {
+  margin: 50px 0;
+  overflow: hidden;
+}
+
+.social-icons {
+  text-align: center;
+}
+
+.social-icons ul {
+  margin: 0;
+}
+
+.social-icons li {
+  display: inline-block;
+}
+
+.social-icons li a {
+  width: 55px;
+  height: 55px;
+  padding: 0;
+  font-size: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-social-icon);
+  overflow: hidden;
+  background: var(--color-social-bg);
+  border-radius: var(--radius-full);
+}
+
+.social-icons li a:hover {
+  background: var(--color-bg);
+  color: var(--color-bg-dark);
+}
+
+/* Inline SVG icons (templates/icons/*.svg) sized by the link's font-size and
+   coloured by its text colour. */
+
+.social-icons__icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+/* Social media using CSS variables */
+
+.social-icons li a {
+  width: var(--social-icon-size, 30px);
+  height: var(--social-icon-size, 30px);
+  font-size: var(--social-icon-font, 15px);
+}
+
+.site-footer__social {
+  margin: var(--social-icon-margin, 20px) 0;
+}
+
+/* Footer - mobile override */
+
+.site-footer__copyright>div {
+  margin: 10px 0;
+}
+
+@media screen and (min-width: 641px) {
+  /* Reset .site-footer__copyright > div margin back to style.css default */
+  .site-footer__copyright>div {
+    margin: var(--space-xl) 0;
+  }
+}

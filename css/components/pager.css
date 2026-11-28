@@ -1,0 +1,26 @@
+/**
+ * @file
+ * Component: pager.
+ */
+
+/* Pager: rounded chips. Two classes deep so the generic list-bullet rule
+   below (marker.png) never reaches pager items. */
+
+.pager .pager__items {
+  margin: var(--space-md) 0;
+  padding: 0;
+  text-align: center;
+}
+
+.pager .pager__item {
+  display: inline-block;
+  list-style: none;
+  background: var(--color-pager-current);
+  border-radius: var(--radius-sm);
+  margin: 0 2px 4px;
+  padding: 2px 10px;
+}
+
+.pager .pager__item.is-active {
+  font-weight: 700;
+}

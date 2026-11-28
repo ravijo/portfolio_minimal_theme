@@ -16,7 +16,7 @@
 /* An h1 on the front page, a div elsewhere: restate the heading styles. */
 
 .site-branding__name {
-  font-family: 'PT Sans', sans-serif;
+  font-family: 'PT Sans', 'PT Sans Fallback', sans-serif;
   font-weight: 400;
   color: var(--color-text);
   font-size: 38px;

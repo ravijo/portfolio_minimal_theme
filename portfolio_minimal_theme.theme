@@ -23,14 +23,15 @@ function portfolio_minimal_theme_form_system_theme_settings_alter(&$form, FormSt
     '#description' => t('Check this option to show breadcrumbs in the page. Uncheck to hide.'),
   ];
 
-  $form['portfolio_minimal_theme_settings']['social_links'] = [
+  $form['portfolio_minimal_theme_settings']['social'] = [
     '#type' => 'details',
     '#title' => t('Social Media Link'),
-    '#collapsible' => TRUE,
-    '#collapsed' => FALSE,
+    '#open' => TRUE,
   ];
 
-  $form['portfolio_minimal_theme_settings']['social_links']['show_social_link'] = [
+  // The key must be 'social_links': it is the name the value is saved under
+  // and the one read back by theme_get_setting().
+  $form['portfolio_minimal_theme_settings']['social']['social_links'] = [
     '#type' => 'checkbox',
     '#title' => t('Show Social Media Links'),
     '#default_value' => theme_get_setting('social_links'),
@@ -49,13 +50,61 @@ function portfolio_minimal_theme_form_system_theme_settings_alter(&$form, FormSt
   ];
 
   foreach ($social_fields as $key => $label) {
-    $form['portfolio_minimal_theme_settings']['social_links'][$key] = [
+    $form['portfolio_minimal_theme_settings']['social'][$key] = [
       '#type' => 'textfield',
       '#title' => t('@label URL', ['@label' => $label]),
       '#default_value' => theme_get_setting($key),
       '#description' => t('Enter your @label profile URL.', ['@label' => $label]),
     ];
   }
+}
+
+/**
+ * Implements hook_page_attachments_alter().
+ *
+ * Preloads the regular-weight PT Sans file used by body text, so it downloads
+ * in parallel with the CSS instead of after it.
+ */
+function portfolio_minimal_theme_page_attachments_alter(array &$attachments) {
+  $theme_path = \Drupal::service('extension.list.theme')->getPath('portfolio_minimal_theme');
+  $attachments['#attached']['html_head_link'][] = [
+    [
+      'rel' => 'preload',
+      'href' => base_path() . $theme_path . '/fonts/pt-sans-400-latin.woff2',
+      'as' => 'font',
+      'type' => 'font/woff2',
+      'crossorigin' => 'anonymous',
+    ],
+    FALSE,
+  ];
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for views templates.
+ *
+ * Attaches the recent news ticker script only where its View renders.
+ */
+function portfolio_minimal_theme_preprocess_views_view(&$variables) {
+  if ($variables['view']->id() === 'home_recent_news') {
+    $variables['#attached']['library'][] = 'portfolio_minimal_theme/recent-news';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for pager templates.
+ *
+ * Core's visually hidden "Pagination" heading defaults to h4, which skips
+ * levels after the page title's h1 (a Lighthouse heading-order failure).
+ */
+function portfolio_minimal_theme_preprocess_pager(&$variables) {
+  $variables['pagination_heading_level'] = 'h2';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for views mini pager templates.
+ */
+function portfolio_minimal_theme_preprocess_views_mini_pager(&$variables) {
+  $variables['pagination_heading_level'] = 'h2';
 }
 
 /**
@@ -78,35 +127,119 @@ function portfolio_minimal_theme_preprocess_page(&$variables) {
   $variables['site_name'] = $site_config->get('name');
   $variables['site_slogan'] = $site_config->get('slogan');
 
-  // Get logo of the website.
-  $config = \Drupal::config('portfolio_minimal_theme.settings');
-  $logo_path = $config->get('logo.use_default') ? theme_get_setting('logo.path') : $config->get('logo.path');
-  $variables['logo'] = \Drupal::service('file_url_generator')->generateAbsoluteString($logo_path);
+  // Logo URL, resolved by core from the theme's own settings with a fallback
+  // to the global theme settings (default logo or custom path).
+  $variables['logo'] = theme_get_setting('logo.url');
+
+  // Responsive logo. The <img> gets width/height so the browser reserves its
+  // space before it loads (no layout shift), and, when the logo is an uploaded
+  // file and the theme's image styles exist, WebP copies at the displayed
+  // size: 100px for the 50px inner-page logo, 300px/600px with srcset on the
+  // front page. Logos whose size cannot be read, such as SVG, are printed as
+  // they are.
+  $variables['logo_width'] = $variables['logo_height'] = NULL;
+  $variables['logo_srcset'] = $variables['logo_sizes'] = NULL;
+  $logo_path = theme_get_setting('logo.use_default') ? NULL : theme_get_setting('logo.path');
+  if ($logo_path) {
+    $real_path = \Drupal::service('file_system')->realpath($logo_path) ?: $logo_path;
+    $size = is_file($real_path) ? @getimagesize($real_path) : FALSE;
+    if ($size) {
+      [$variables['logo_width'], $variables['logo_height']] = $size;
+      portfolio_minimal_theme_logo_derivatives($variables, $logo_path, $size);
+    }
+  }
+
+  // Whether to print the breadcrumb region.
+  $variables['show_breadcrumbs'] = (bool) theme_get_setting('breadcrumbs');
+}
+
+/**
+ * Sets the logo variables to image style copies sized for where it is shown.
+ *
+ * Uses the image styles created by
+ * portfolio_minimal_theme_post_update_logo_styles_and_read_more_links(). If
+ * they are missing, or the logo is not a stream wrapper URI (public://...),
+ * the original file is left in place.
+ *
+ * @param array $variables
+ *   The page template variables.
+ * @param string $uri
+ *   The logo file URI.
+ * @param array $size
+ *   The original width and height, as returned by getimagesize().
+ */
+function portfolio_minimal_theme_logo_derivatives(array &$variables, string $uri, array $size): void {
+  if (!\Drupal::hasService('stream_wrapper_manager') ||
+    !\Drupal::service('stream_wrapper_manager')->isValidUri($uri) ||
+    !\Drupal::entityTypeManager()->hasDefinition('image_style')) {
+    return;
+  }
+  $storage = \Drupal::entityTypeManager()->getStorage('image_style');
+  $url_generator = \Drupal::service('file_url_generator');
+
+  // Returns [url, width, height] of the logo in the given image style.
+  $derivative = static function (int $style_size) use ($storage, $url_generator, $uri, $size): ?array {
+    /** @var \Drupal\image\ImageStyleInterface|null $style */
+    $style = $storage->load('portfolio_minimal_theme_logo_' . $style_size);
+    if (!$style) {
+      return NULL;
+    }
+    $dimensions = ['width' => $size[0], 'height' => $size[1]];
+    $style->transformDimensions($dimensions, $uri);
+    return [$url_generator->transformRelative($style->buildUrl($uri)), $dimensions['width'], $dimensions['height']];
+  };
+
+  if (!empty($variables['is_front'])) {
+    $small = $derivative(300);
+    $large = $derivative(600);
+    if (!$small || !$large) {
+      return;
+    }
+    [$variables['logo'], $variables['logo_width'], $variables['logo_height']] = $small;
+    // A width descriptor per copy; the 600px style never upscales, so its
+    // real width may be smaller (the original's).
+    $variables['logo_srcset'] = $small[0] . ' ' . $small[1] . 'w, ' . $large[0] . ' ' . $large[1] . 'w';
+    // Matches the CSS: 300px from the tablet breakpoint, 75% below it.
+    $variables['logo_sizes'] = '(min-width: 641px) 300px, 75vw';
+  }
+  elseif ($small = $derivative(100)) {
+    [$variables['logo'], $variables['logo_width'], $variables['logo_height']] = $small;
+  }
 }
 
 /**
  * Implements hook_preprocess_breadcrumb().
  */
 function portfolio_minimal_theme_preprocess_breadcrumb(&$variables) {
-  // Add the current page title at the end of the breadcrumb.
-  // We are creating a variable for the Current Page Title, to allow us to print
-  // it after the breadcrumbs loop has run.
+  // The current page title is appended to the trail, so the output varies by
+  // URL. Without this context we might end up with something like
+  // "Home > Articles" on the Recipes page, which should read "Home > Recipes".
+  $variables['#cache']['contexts'][] = 'url';
+
+  // The front page has no trail, and a lone title is not a breadcrumb.
+  if (\Drupal::service('path.matcher')->isFrontPage()) {
+    return;
+  }
+
   $route_match = \Drupal::routeMatch();
+  $route = $route_match->getRouteObject();
+  if (!$route) {
+    return;
+  }
+
   // Search page titles aren't resolved using the title_resolver service - it
   // will always return 'Search' instead of 'Search for [term]', which would
   // give us a breadcrumb of Home >> Search >> Search.
   // @todo Revisit after https://www.drupal.org/project/drupal/issues/2359901
   // @todo Revisit after https://www.drupal.org/project/drupal/issues/2403359
   $entity = $route_match->getParameter('entity');
-  $current_page_title = $entity instanceof SearchPageInterface ? $entity->getPlugin()->suggestedTitle() : \Drupal::service('title_resolver')->getTitle(\Drupal::request(), $route_match->getRouteObject());
+  $current_page_title = $entity instanceof SearchPageInterface ? $entity->getPlugin()->suggestedTitle() : \Drupal::service('title_resolver')->getTitle(\Drupal::request(), $route);
 
-  $variables['breadcrumb'][] = [
-    'text' => $current_page_title,
-    'url' => '',
-  ];
-
-  // Since we are printing the 'Current Page Title', add the URL cache context.
-  // If we don't, then we might end up with something like
-  // "Home > Articles" on the Recipes page, which should read "Home > Recipes".
-  $variables['#cache']['contexts'][] = 'url';
+  // Routes without a title would otherwise leave a dangling separator.
+  if (!empty($current_page_title)) {
+    $variables['breadcrumb'][] = [
+      'text' => $current_page_title,
+      'url' => '',
+    ];
+  }
 }

@@ -68,26 +68,19 @@
     node.isSticky() ? 'node--sticky',
     not node.isPublished() ? 'node--unpublished',
     view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
-    view_mode == 'full' ? 'node-full',
   ]
 %}
-{%
-  set submitted_classes = [
-    'node__submitted',
-    'submitted'
-  ]
-%}
-<article {{ attributes.addClass(classes) }}>
+<article{{ attributes.addClass(classes) }}>
   {{ title_prefix }}
-  {% if label and not page %}
-    <h2 {{ title_attributes }}><a href="{{ url }}" rel="bookmark">{{ label }}</a></h2>
+  {% if label and view_mode != 'full' %}
+    <h2{{ title_attributes.addClass('node__title') }}><a href="{{ url }}" rel="bookmark">{{ label }}</a></h2>
   {% endif %}
   {{ title_suffix }}
 
   {% if display_submitted %}
-    <footer class="comment-submitted">
+    <footer class="node__meta">
       {{ author_picture }}
-      <div {{ author_attributes.addClass(submitted_classes) }}>
+      <div{{ author_attributes.addClass('node__submitted') }}>
         {% trans %}Published on
         {{ date }}
         {% endtrans %}
@@ -96,5 +89,5 @@
     </footer>
   {% endif %}
 
-  <div {{ content_attributes.addClass('node__content') }}>{{ content }}</div>
+  <div{{ content_attributes.addClass('node__content') }}>{{ content }}</div>
 </article>

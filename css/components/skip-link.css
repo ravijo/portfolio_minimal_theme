@@ -1,0 +1,23 @@
+/**
+ * @file
+ * Component: skip-link ("Skip to main content", printed by html.html.twig).
+ *
+ * Hidden until focused with the keyboard, then shown above everything,
+ * including the fixed desktop menu bar. The !important declarations override
+ * core's .visually-hidden.focusable:focus rule, which sets position: static.
+ */
+
+.skip-link.visually-hidden.focusable:focus {
+  position: fixed !important;
+  top: var(--space-sm);
+  left: 50%;
+  z-index: 1000;
+  transform: translateX(-50%);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  outline: 3px solid var(--color-primary-dark);
+  outline-offset: 0;
+  text-decoration: underline;
+}
